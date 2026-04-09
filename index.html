@@ -9,43 +9,53 @@
   <body>
     <!-- add task -->
     <section class="mt-10">
-      <div class="container">
-        <div class="input flex flex-col gap-5">
-          <div class="max-w-sm w-full space-y-3">
-            <input
-              id="title"
-              type="text"
-              class="py-2.5 sm:py-3 px-4 rounded-lg block w-full bg-layer border-layer-line sm:text-sm text-foreground placeholder:text-muted-foreground-1 focus:border-primary-focus focus:ring-primary-focus disabled:opacity-50 disabled:pointer-events-none"
-              placeholder="Title"
-            />
-          </div>
-          <div class="max-w-sm w-full">
-            <textarea
-              id="details"
-              class="py-2 px-3 sm:py-3 sm:px-4 block w-full bg-layer border-layer-line rounded-lg sm:text-sm text-foreground placeholder:text-muted-foreground-1 focus:border-primary-focus focus:ring-primary-focus disabled:opacity-50 disabled:pointer-events-none [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-none [&::-webkit-scrollbar-track]:bg-scrollbar-track [&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb"
-              rows="3"
-              placeholder="Details"
-            ></textarea>
-          </div>
-          <div class="max-w-sm w-full">
-            <label for="file-input" class="sr-only">Choose file</label>
-            <input
-              type="file"
-              name="file-input"
-              id="file-input"
-              class="block w-full bg-layer border border-layer-line rounded-lg text-sm text-foreground placeholder:text-muted-foreground-1 focus:z-10 focus:outline-hidden focus:border-primary-focus focus:ring-1 focus:ring-primary-focus disabled:opacity-50 disabled:pointer-events-none file:bg-surface file:border-0 file:me-4 file:py-3 file:px-4"
-            />
-          </div>
-        </div>
-
-        <div class="mt-10">
+      <div class="container relative">
+        <div class="flex justify-center">
           <button
-            type="button"
-            id="addTask"
-            class="py-3 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg bg-primary border border-primary-line text-primary-foreground hover:bg-primary-hover focus:outline-hidden focus:bg-primary-hover disabled:opacity-50 disabled:pointer-events-none"
+            id="handleShow"
+            class="p-10 bg-gray-500 border-2 rounded-[10px] box-border"
           >
-            Add to list
+            Add Task
           </button>
+        </div>
+        <div
+          id="show" class="hidden absolute top-0 left-1/2 -translate-x-1/2 bg-teal-700  z-10 w-1/2"
+        >
+          <div>
+            <div class="input flex flex-col gap-5">
+
+              <div class="w-full space-y-3">
+                <input
+                  id="title"
+                  type="text"
+                  class="py-5 px-4 rounded-lg block w-full bg-layer border-layer-line sm:text-sm text-foreground placeholder:text-muted-foreground-1 focus:border-primary-focus focus:ring-primary-focus disabled:opacity-50 disabled:pointer-events-none"
+                  placeholder="Title"
+                />
+              </div>
+              <div class="w-full">
+                <textarea
+                  id="details"
+                  class="py-10 px-3 sm:px-4 block w-full bg-layer border-layer-line rounded-lg sm:text-sm text-foreground placeholder:text-muted-foreground-1 focus:border-primary-focus focus:ring-primary-focus disabled:opacity-50 disabled:pointer-events-none [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-none [&::-webkit-scrollbar-track]:bg-scrollbar-track [&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb"
+                  rows="3"
+                  placeholder="Details"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="mt-10 flex justify-between">
+                
+                <button id="handleClose" class="rounded-[10px] border p-1 w-fit">close</button>
+
+              <button
+                type="button"
+                id="addTask"
+                class="py-5 px-20 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg bg-primary border border-primary-line text-primary-foreground hover:bg-primary-hover focus:outline-hidden focus:bg-primary-hover disabled:opacity-50 disabled:pointer-events-none"
+              >
+                Add to list
+              </button>
+
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -57,8 +67,6 @@
       </div>
     </section>
     <!-- End Card -->
-
-
 
     <script src="./node_modules/preline/dist/preline.js"></script>
     <script src="js/script.js"></script>

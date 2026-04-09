@@ -4,6 +4,21 @@ const details = document.querySelector("#details");
 // const fileInp = document.querySelector<HTMLInputElement>("#file-input");
 const addTaskBtn = document.querySelector("#addTask");
 const taskContent = document.querySelector(".taskContent");
+const handleShowBtn = document.querySelector("#handleShow");
+const handleCloseBtn = document.querySelector("#handleClose");
+const showCard = document.querySelector("#show");
+if (handleShowBtn) {
+    handleShowBtn.addEventListener('click', () => {
+        showCard.style.display = "block";
+        handleShowBtn.style.display = "none";
+    });
+}
+if (handleCloseBtn) {
+    handleCloseBtn.addEventListener('click', () => {
+        showCard.style.display = "none";
+        handleShowBtn.style.display = "block";
+    });
+}
 if (addTaskBtn) {
     addTaskBtn.addEventListener('click', () => {
         const taskTitle = title?.value;
@@ -16,7 +31,7 @@ if (addTaskBtn) {
     <h3 id="cardTitle" class="font-semibold text-foreground">
       ${taskTitle}
     </h3>
-    <p id="cardDetals" class="mt-1 text-muted-foreground-1">
+    <p id="cardDetails" class="mt-1 text-muted-foreground-1">
       ${taskDetails}
     </p>
     <p class="mt-5 text-xs text-muted-foreground-1">
@@ -34,6 +49,10 @@ if (addTaskBtn) {
 </div>
     </div>`);
         }
+        title.value = "";
+        details.value = "";
+        showCard.style.display = "none";
+        handleShowBtn.style.display = "block";
     });
 }
 if (taskContent) {
@@ -41,9 +60,17 @@ if (taskContent) {
         const target = e.target;
         if (target.tagName === 'BUTTON') {
             target.closest('.task')?.remove();
+            return;
         }
-        const title = target.closest('#cardTitle');
-        const details = target.closest("#cardDetails");
-        console.log(title);
+        // edit task 
+        const task = target.closest('.task');
+        if (task) {
+            const cardTitle = task.querySelector('#cardTitle');
+            const cardDetails = task.querySelector('#cardDetails');
+            showCard.style.display = "block";
+            title.value = cardTitle?.textContent || "";
+            details.value = cardDetails?.textContent || "";
+            task.remove();
+        }
     });
 }
